@@ -55,3 +55,15 @@ def save_json(path, data):
     import json
     with open(path, "w") as f:
         json.dump(data, f, indent=2)
+
+
+def retry(func, max_attempts=3, delay=1):
+    """retry a function"""
+    import time
+    for attempt in range(max_attempts):
+        try:
+            return func()
+        except Exception as e:
+            if attempt == max_attempts - 1:
+                raise
+            time.sleep(delay)
