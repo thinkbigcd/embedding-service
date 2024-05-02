@@ -79,3 +79,9 @@ def load_json(path):
 def get_version():
     """get current version"""
     return "0.17.0"
+
+
+def chunk_list(lst, size):
+    """split list into chunks"""
+    for i in range(0, len(lst), size):
+        yield lst[i:i + size]
