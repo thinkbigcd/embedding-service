@@ -161,3 +161,10 @@ def setup_logging(level=logging.INFO):
         level=level,
         format="%(asctime)s - %(name)s - %(levelname)s - %(message)s"
     )
+
+
+def load_json(path):
+    """load json file"""
+    import json
+    with open(path) as f:
+        return json.load(f)
