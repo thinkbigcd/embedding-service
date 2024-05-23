@@ -219,3 +219,9 @@ def retry(func, max_attempts=3, delay=1):
             if attempt == max_attempts - 1:
                 raise
             time.sleep(delay)
+
+
+def chunk_list(lst, size):
+    """split list into chunks"""
+    for i in range(0, len(lst), size):
+        yield lst[i:i + size]
