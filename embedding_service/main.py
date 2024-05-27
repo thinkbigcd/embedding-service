@@ -244,3 +244,13 @@ def save_json(path, data):
     import json
     with open(path, "w") as f:
         json.dump(data, f, indent=2)
+
+
+from typing import Optional, List, Dict, Any
+
+def process_batch(items: List[Dict[str, Any]], config: Optional[dict] = None) -> List[Any]:
+    """process a batch of items"""
+    results = []
+    for item in items:
+        results.append(item)
+    return results
